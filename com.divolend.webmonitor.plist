@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+    LaunchAgent для автоматического запуска скрипта мониторинга
+    Автор: Divolend
+    Описание: Запускает monitor.sh при старте системы
+-->
+<dict>
+    <!-- Уникальный идентификатор службы -->
+    <key>Label</key>
+    <string>com.divolend.webmonitor</string>
+    
+    <!-- Команда для запуска -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/dianapak/web-monitor/monitor.sh</string>
+    </array>
+    
+    <!-- Рабочая директория -->
+    <key>WorkingDirectory</key>
+    <string>/Users/dianapak/web-monitor</string>
+    
+    <!-- Запускать при загрузке системы -->
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <!-- Автоматически перезапускать при сбое -->
+    <key>KeepAlive</key>
+    <true/>
+    
+    <!-- Перенаправление stdout -->
+    <key>StandardOutPath</key>
+    <string>/Users/dianapak/web-monitor/logs/launchd.out.log</string>
+    
+    <!-- Перенаправление stderr -->
+    <key>StandardErrorPath</key>
+    <string>/Users/dianapak/web-monitor/logs/launchd.err.log</string>
+</dict>
+</plist>
